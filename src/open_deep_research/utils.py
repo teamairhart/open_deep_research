@@ -499,8 +499,11 @@ async def load_mcp_tools(
     try:
         client = MultiServerMCPClient(mcp_server_config)
         available_mcp_tools = await client.get_tools()
-    except Exception:
-        # If MCP server connection fails, return empty list
+    except Exception as e:
+        # If MCP server connection fails, log the error and return empty list
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.warning(f"MCP server connection failed for {mcp_config.server_name}: {e}. Continuing without MCP tools.")
         return []
     
     # Step 5: Filter and configure tools
